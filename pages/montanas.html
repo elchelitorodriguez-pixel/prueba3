@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Montañas y Volcanes — Discover SV</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    .page-header { background: linear-gradient(160deg, #0a1a0a 0%, #0d1f0d 40%, #091408 100%); }
+    .page-header::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 40% 80%, rgba(26,107,60,0.2) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.1) 0%, transparent 50%);
+    }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+    .filter-btn {
+      padding: 8px 18px; border-radius: 20px; font-size: 0.85rem; font-weight: 500;
+      background: rgba(255,255,255,0.06); color: var(--text-muted);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all var(--transition); cursor: pointer; font-family: 'DM Sans', sans-serif;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .search-wrap { margin-bottom: 20px; }
+    .search-wrap input {
+      width: 100%; max-width: 420px; padding: 12px 20px; border-radius: 30px;
+      background: var(--dark-2); color: var(--text); border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.95rem; font-family: 'DM Sans', sans-serif; outline: none;
+      transition: border-color var(--transition);
+    }
+    .search-wrap input:focus { border-color: var(--green); }
+    .search-wrap input::placeholder { color: var(--text-muted); }
+    section.content { padding: 60px 0 100px; }
+    .tip-banner {
+      background: linear-gradient(135deg, rgba(26,107,60,0.15), rgba(201,168,76,0.08));
+      border: 1px solid rgba(26,107,60,0.25);
+      border-radius: var(--radius); padding: 20px 24px;
+      margin-bottom: 48px; display: flex; gap: 16px; align-items: center;
+    }
+    .tip-banner span { font-size: 1.5rem; }
+    .tip-banner p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+    .tip-banner strong { color: var(--text); }
+    .difficulty-legend {
+      display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px;
+      padding: 16px 20px; background: var(--dark-2);
+      border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.06);
+    }
+    .diff-item { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-muted); }
+    .diff-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .diff-easy { background: #22c55e; }
+    .diff-mid { background: #f59e0b; }
+    .diff-hard { background: #ef4444; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo">DISCOVER<span>SV</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="playas.html">Playas</a></li>
+        <li><a href="montanas.html" class="active">Montañas</a></li>
+        <li><a href="ciudades.html">Ciudades</a></li>
+        <li><a href="naturaleza.html">Naturaleza</a></li>
+        <li><a href="cultura.html">Cultura</a></li>
+        <li><a href="buscar.html" class="btn-search-nav">🔍 Buscar</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container" style="position:relative;z-index:2;">
+      <span class="eyebrow">🌋 Tierras Altas</span>
+      <h1>Montañas y <em>Volcanes</em></h1>
+      <p>El Salvador tiene más de 20 volcanes. Sus tierras altas ofrecen senderos épicos, vistas panorámicas y una biodiversidad sorprendente.</p>
+    </div>
+  </header>
+
+  <section class="content">
+    <div class="container">
+      <div class="tip-banner">
+        <span>🥾</span>
+        <p><strong>Tip de viaje:</strong> Muchos volcanes requieren guía local obligatorio por seguridad. Lleva agua abundante, protector solar y ropa abrigadora para los cráters. La temporada seca (nov–abr) es la mejor para el senderismo.</p>
+      </div>
+      <div class="difficulty-legend">
+        <span style="font-size:0.8rem;font-weight:600;color:var(--text-muted);margin-right:4px;">Dificultad:</span>
+        <div class="diff-item"><div class="diff-dot diff-easy"></div> Fácil</div>
+        <div class="diff-item"><div class="diff-dot diff-mid"></div> Moderado</div>
+        <div class="diff-item"><div class="diff-dot diff-hard"></div> Difícil</div>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar montaña o volcán…"/>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="volcán">🌋 Volcanes</button>
+        <button class="filter-btn" data-filter="cerro">⛰️ Cerros</button>
+        <button class="filter-btn" data-filter="fácil">🟢 Fácil</button>
+        <button class="filter-btn" data-filter="difícil">🔴 Difícil</button>
+      </div>
+      <div class="dest-grid" id="cardsContainer"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo">DISCOVER<em>SV</em></span>
+          <p>Tu guía turística digital de El Salvador.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Destinos</h4>
+          <ul>
+            <li><a href="playas.html">Playas</a></li>
+            <li><a href="montanas.html">Montañas</a></li>
+            <li><a href="ciudades.html">Ciudades</a></li>
+            <li><a href="naturaleza.html">Naturaleza</a></li>
+            <li><a href="cultura.html">Cultura</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Info</h4>
+          <ul><li><a href="../index.html">Inicio</a></li><li><a href="buscar.html">Buscar</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>© 2024 Discover SV — Proyecto académico 🇸🇻</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const montanas = [
+      {
+        name: "Volcán Santa Ana (Ilamatepec)", emoji: "🌋", categoria: "Montañas", subcat: "volcán",
+        bg: "linear-gradient(135deg, #1a3d1a 0%, #0d2a0d 100%)",
+        image: "https://images.unsplash.com/photo-1596436889106-be35e843f974?w=600&auto=format&fit=crop&q=80",
+        desc: "El volcán más alto de El Salvador (2,381 m). Su cráter alberga una impresionante laguna de color turquesa-esmeralda que cambia de color según la actividad volcánica.",
+        desc2: "La caminata toma ~4 horas ida y vuelta. La vista desde el cráter es incomparable: se puede ver el Lago de Coatepeque, el Cerro Verde y, en días claros, el Volcán de Izalco. Es activo y monitoreado.",
+        tags: ["Más alto de SV", "Laguna cratérica", "2381 msnm", "Guía obligatorio"],
+        depto: "Santa Ana / Sonsonate", dificultad: "🔴 Difícil (5–6h)", epoca: "Nov–Abr", actividades: "Senderismo, fotografía, observación geológica"
+      },
+      {
+        name: "Volcán de Izalco", emoji: "🔥", categoria: "Montañas", subcat: "volcán",
+        bg: "linear-gradient(135deg, #3d1a0a 0%, #2a1108 100%)",
+        image: "https://images.unsplash.com/photo-1600298882283-40b4dca8a211?w=600&auto=format&fit=crop&q=80",
+        desc: "El 'Faro del Pacífico'. Activo por siglos, es uno de los volcanes más jóvenes de América. Su cono perfecto y negro es icónico en la región de Sonsonate.",
+        desc2: "El Izalco estuvo en erupción casi continua por 200 años (1770-1966). Hoy es un popular destino de senderismo con vistas al Lago de Coatepeque y al Volcán Santa Ana. La caminata es exigente pero gratificante.",
+        tags: ["Faro del Pacífico", "Cono perfecto", "Activo", "Histórico"],
+        depto: "Sonsonate", dificultad: "🔴 Difícil (4–5h)", epoca: "Nov–Abr", actividades: "Senderismo extremo, fotografía"
+      },
+      {
+        name: "Cerro Verde", emoji: "🌿", categoria: "Montañas", subcat: "cerro",
+        bg: "linear-gradient(135deg, #0d3d1a 0%, #082a10 100%)",
+        image: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&auto=format&fit=crop&q=80",
+        desc: "Un volcán extinto cubierto de bosque nuboso. El Parque Nacional Cerro Verde ofrece senderos accesibles con vistas espectaculares a los volcanes vecinos.",
+        desc2: "Cerro Verde (2,030 m) es el centro del Sistema Nacional de Áreas Naturales Protegidas. Sus senderos son aptos para toda la familia. El mirador tiene vista directa al cráter del Volcán de Izalco.",
+        tags: ["Bosque nuboso", "Familiar", "Mirador", "Parque Nacional"],
+        depto: "Sonsonate / Santa Ana", dificultad: "🟢 Fácil-Moderado", epoca: "Todo el año", actividades: "Senderismo, ornitología, picnic"
+      },
+      {
+        name: "Volcán Chinchontepec (San Vicente)", emoji: "⛰️", categoria: "Montañas", subcat: "volcán",
+        bg: "linear-gradient(135deg, #1a2a3d 0%, #0d1a2a 100%)",
+        image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&auto=format&fit=crop&q=80",
+        desc: "El segundo volcán más alto del país (2,182 m) con dos picos gemelos. El nombre nahua significa 'cerro de los dos pechos'. Rodeado de cafetales.",
+        desc2: "El Chinchontepec es visible desde gran parte del país. La caminata es exigente y requiere guía local. En su cima hay vegetación de páramo y vistas panorámicas del país central.",
+        tags: ["Dos picos", "2182 msnm", "Cafetales", "Nahua"],
+        depto: "San Vicente", dificultad: "🔴 Difícil (6–8h)", epoca: "Nov–Abr", actividades: "Senderismo avanzado, fotografía"
+      },
+      {
+        name: "Parque Nacional El Imposible", emoji: "🦋", categoria: "Montañas", subcat: "cerro",
+        bg: "linear-gradient(135deg, #1a3d0a 0%, #0f2806 100%)",
+        image: "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=600&auto=format&fit=crop&q=80",
+        desc: "El bosque más grande y biodiverso de El Salvador. Su nombre viene de la dificultad histórica para cruzarlo. Hogar de cientos de especies únicas.",
+        desc2: "Con más de 3,000 especies de plantas y animales, El Imposible es el pulmón verde de El Salvador. Sus senderos van de fáciles a muy exigentes. El río Guayapa ofrece posas naturales para nadar.",
+        tags: ["Biodiversidad", "Bosque primario", "Ríos", "Posas naturales"],
+        depto: "Ahuachapán", dificultad: "🟡 Moderado-Difícil", epoca: "Nov–Abr", actividades: "Senderismo, observación de fauna, nado"
+      },
+      {
+        name: "Volcán Chaparrastique (San Miguel)", emoji: "🌋", categoria: "Montañas", subcat: "volcán",
+        bg: "linear-gradient(135deg, #3d1a1a 0%, #2a0f0f 100%)",
+        image: "https://images.unsplash.com/photo-1482862549707-f63cb32c5fd9?w=600&auto=format&fit=crop&q=80",
+        desc: "El volcán activo más reciente en erupcionar (2013). El cono perfecto domina el oriente del país. Su silueta es símbolo de la ciudad de San Miguel.",
+        desc2: "El Chaparrastique (2,132 m) es uno de los volcanes más activos de Centroamérica. Las visitas requieren monitoreo previo del estado de actividad. La vista desde arriba es extraordinaria.",
+        tags: ["Activo 2013", "Oriente", "Cono perfecto", "Monitoreo"],
+        depto: "San Miguel", dificultad: "🔴 Difícil (condición activo)", epoca: "Nov–Abr (si seguro)", actividades: "Senderismo especializado"
+      },
+      {
+        name: "Cerro El Pital", emoji: "❄️", categoria: "Montañas", subcat: "cerro",
+        bg: "linear-gradient(135deg, #0a1a3d 0%, #060f2a 100%)",
+        image: "https://images.unsplash.com/photo-1486916856992-e4db22c8df33?w=600&auto=format&fit=crop&q=80",
+        desc: "El punto más alto de El Salvador (2,730 m). Ubicado en la frontera con Honduras, a veces se cubre de escarcha. Ecosistema de bosque de pino único.",
+        desc2: "El Pital es el techo de El Salvador. Su bosque de pinos y cipreses es radicalmente distinto al resto del país. Las temperaturas bajan a 0°C en enero. El amanecer desde la cima es mágico.",
+        tags: ["Punto más alto", "2730 msnm", "Bosque de pino", "Frío"],
+        depto: "Chalatenango", dificultad: "🟡 Moderado", epoca: "Nov–Mar (escarcha)", actividades: "Senderismo, camping, observación de estrellas"
+      },
+      {
+        name: "La Palma y Los Planes de Renderos", emoji: "🎨", categoria: "Montañas", subcat: "cerro",
+        bg: "linear-gradient(135deg, #2a1a3d 0%, #1a0f2a 100%)",
+        image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&auto=format&fit=crop&q=80",
+        desc: "El pintoresco pueblo de La Palma en las montañas de Chalatenango, famoso por el arte naif colorido. Clima fresco, bosques de pino y artesanías únicas.",
+        desc2: "La Palma fue transformada por el artista Fernando Llort en un pueblo-galería a cielo abierto. Cada fachada es una obra de arte. Los Planes de Renderos, cerca de San Salvador, ofrecen el famoso mirador de la capital.",
+        tags: ["Arte naif", "Artesanías", "Clima fresco", "Montaña"],
+        depto: "Chalatenango", dificultad: "🟢 Fácil", epoca: "Todo el año", actividades: "Arte, compras artesanales, gastronomía"
+      },
+      {
+        name: "Volcán Tecapa y Laguna de Alegría", emoji: "💚", categoria: "Montañas", subcat: "volcán",
+        bg: "linear-gradient(135deg, #0a3d1a 0%, #062a10 100%)",
+        image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&auto=format&fit=crop&q=80",
+        desc: "Un volcán con una laguna cratérica de color verde esmeralda único en el mundo. La laguna de Alegría tiene propiedades minerales y azufradas.",
+        desc2: "La Laguna de Alegría se forma en el cráter del Volcán Tecapa. Su agua verde fosforescente por el sulfuro de hidrógeno es un espectáculo natural único. El pueblo de Alegría, cercano, tiene clima fresco y flores abundantes.",
+        tags: ["Laguna verde", "Sulfuros", "Única", "Alegría"],
+        depto: "Usulután", dificultad: "🟡 Moderado", epoca: "Nov–Abr", actividades: "Senderismo, fotografía, observación geológica"
+      },
+      {
+        name: "Bosque Montecristo", emoji: "🌲", categoria: "Montañas", subcat: "cerro",
+        bg: "linear-gradient(135deg, #0a2a1a 0%, #061a10 100%)",
+        image: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=600&auto=format&fit=crop&q=80",
+        desc: "El bosque nuboso más prístino del país, en el trifinio de El Salvador, Honduras y Guatemala. Árboles centenarios y fauna endémica habitan este santuario.",
+        desc2: "Montecristo (2,418 m) tiene una zona núcleo de bosque virgen donde los árboles alcanzan 30 metros de altura. El acceso está restringido para proteger el ecosistema. Es un tesoro ecológico compartido entre tres naciones.",
+        tags: ["Trifinio", "Bosque virgen", "Endémico", "Protegido"],
+        depto: "Santa Ana (Metapán)", dificultad: "🔴 Difícil (acceso restringido)", epoca: "Nov–Mar (zona núcleo cerrada ago–oct)", actividades: "Observación de fauna, senderismo guiado"
+      }
+    ];
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    setupFilter(montanas, 'cardsContainer', 'searchInput', filterBtns);
+  </script>
+</body>
+</html>

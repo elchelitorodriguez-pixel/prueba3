@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Playas — Discover SV</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    .page-header { background: linear-gradient(160deg, #0a1628 0%, #0d1e35 40%, #071428 100%); }
+    .page-header::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 80%, rgba(27,108,168,0.2) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 20%, rgba(13,115,119,0.1) 0%, transparent 50%);
+    }
+    .page-header .hero-wave { position: absolute; bottom: -2px; left: 0; right: 0; z-index: 2; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+    .filter-btn {
+      padding: 8px 18px; border-radius: 20px; font-size: 0.85rem; font-weight: 500;
+      background: rgba(255,255,255,0.06); color: var(--text-muted);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all var(--transition); cursor: pointer; font-family: 'DM Sans', sans-serif;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--blue); color: #fff;
+      border-color: var(--blue);
+    }
+    .search-wrap { margin-bottom: 20px; }
+    .search-wrap input {
+      width: 100%; max-width: 420px;
+      padding: 12px 20px; border-radius: 30px;
+      background: var(--dark-2); color: var(--text);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.95rem; font-family: 'DM Sans', sans-serif;
+      outline: none; transition: border-color var(--transition);
+    }
+    .search-wrap input:focus { border-color: var(--blue-light); }
+    .search-wrap input::placeholder { color: var(--text-muted); }
+    section.content { padding: 60px 0 100px; }
+    .tip-banner {
+      background: linear-gradient(135deg, rgba(27,108,168,0.15), rgba(13,115,119,0.1));
+      border: 1px solid rgba(27,108,168,0.25);
+      border-radius: var(--radius); padding: 20px 24px;
+      margin-bottom: 48px; display: flex; gap: 16px; align-items: center;
+    }
+    .tip-banner span { font-size: 1.5rem; }
+    .tip-banner p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+    .tip-banner strong { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo">DISCOVER<span>SV</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="playas.html" class="active">Playas</a></li>
+        <li><a href="montanas.html">Montañas</a></li>
+        <li><a href="ciudades.html">Ciudades</a></li>
+        <li><a href="naturaleza.html">Naturaleza</a></li>
+        <li><a href="cultura.html">Cultura</a></li>
+        <li><a href="buscar.html" class="btn-search-nav">🔍 Buscar</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container" style="position:relative;z-index:2;">
+      <span class="eyebrow">🌊 Costa del Pacífico</span>
+      <h1>Playas de <em>El Salvador</em></h1>
+      <p>Arena volcánica, olas perfectas para el surf y atardeceres que quitan el aliento. El Pacífico salvadoreño te espera.</p>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 30 Q360 60 720 30 Q1080 0 1440 30 L1440 60 L0 60 Z" fill="#0e1117"/>
+    </svg>
+  </header>
+
+  <section class="content">
+    <div class="container">
+      <div class="tip-banner">
+        <span>🏄</span>
+        <p><strong>Tip de viaje:</strong> Las playas salvadoreñas son famosas mundialmente por sus olas perfectas para el surf. La temporada ideal es de noviembre a abril (temporada seca). El agua del Pacífico es cálida todo el año (~28°C).</p>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar playa…"/>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="todos">Todas</button>
+        <button class="filter-btn" data-filter="surf">🏄 Surf</button>
+        <button class="filter-btn" data-filter="familia">👨‍👩‍👧 Familia</button>
+        <button class="filter-btn" data-filter="tranquila">🌅 Tranquila</button>
+        <button class="filter-btn" data-filter="pesca">🎣 Pesca</button>
+      </div>
+      <div class="dest-grid" id="cardsContainer"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo">DISCOVER<em>SV</em></span>
+          <p>Tu guía turística digital de El Salvador.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Destinos</h4>
+          <ul>
+            <li><a href="playas.html">Playas</a></li>
+            <li><a href="montanas.html">Montañas</a></li>
+            <li><a href="ciudades.html">Ciudades</a></li>
+            <li><a href="naturaleza.html">Naturaleza</a></li>
+            <li><a href="cultura.html">Cultura</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Info</h4>
+          <ul><li><a href="../index.html">Inicio</a></li><li><a href="buscar.html">Buscar</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>©  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const playas = [
+      {
+        name: "El Tunco", emoji: "🏄", categoria: "Playas", subcat: "surf",
+        bg: "linear-gradient(135deg, #0d3d6e 0%, #0a2847 100%)",
+        image: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600&auto=format&fit=crop&q=80",
+        desc: "El destino surf más famoso de El Salvador. Olas potentes y consistentes, rodeadas de rocas volcánicas y una atmósfera bohemia.",
+        desc2: "El Tunco es conocido por su ola de izquierda ('La Bocana') que atrae a surfistas de todo el mundo. El pueblo tiene hostales, bares y restaurantes con ambiente relajado.",
+        tags: ["Surf", "Bohemio", "Mochilero", "Ola izquierda"],
+        depto: "La Libertad", dificultad: "Olas para intermedios/avanzados", epoca: "Nov–Abr (temporada seca)", actividades: "Surf, snorkel, vida nocturna"
+      },
+      {
+        name: "El Zonte", emoji: "🌊", categoria: "Playas", subcat: "surf",
+        bg: "linear-gradient(135deg, #0a2e50 0%, #071e38 100%)",
+        image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&auto=format&fit=crop&q=80",
+        desc: "Conocido como 'Playa Bitcoin' por ser el primer lugar en adoptar Bitcoin como moneda. Ambiente hippie, olas largas y comunidad creativa.",
+        desc2: "El Zonte es un pequeño pueblo con una ola izquierda consistente ideal para surfistas intermedios. También es famoso por su atmósfera artística y la comunidad de surf local.",
+        tags: ["Bitcoin", "Surf", "Hippie", "Comunidad"],
+        depto: "La Libertad", dificultad: "Principiantes a intermedios", epoca: "Oct–Mar", actividades: "Surf, yoga, arte callejero"
+      },
+      {
+        name: "La Costa del Sol", emoji: "🌴", categoria: "Playas", subcat: "familia",
+        bg: "linear-gradient(135deg, #1a4a2e 0%, #0d2e1c 100%)",
+        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&auto=format&fit=crop&q=80",
+        desc: "La playa más popular y accesible para familias salvadoreñas. Aguas relativamente calmadas, largas extensiones de arena y variedad de servicios turísticos.",
+        desc2: "Con más de 15 km de playa, La Costa del Sol ofrece hoteles de todas las categorías, restaurantes de mariscos y actividades acuáticas para toda la familia.",
+        tags: ["Familias", "Accesible", "Mariscos", "Segura"],
+        depto: "La Paz", dificultad: "Apta para todos", epoca: "Todo el año", actividades: "Natación, kayak, restaurantes"
+      },
+      {
+        name: "El Cuco", emoji: "🌅", categoria: "Playas", subcat: "tranquila",
+        bg: "linear-gradient(135deg, #3d1a0a 0%, #2a1108 100%)",
+        image: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=600&auto=format&fit=crop&q=80",
+        desc: "Una de las playas más vírgenes del oriente del país. Aguas más calmadas que el occidente, ideal para quienes buscan tranquilidad lejos de las multitudes.",
+        desc2: "El Cuco está rodeado de naturaleza prístina con manglares y palmeras. Es ideal para quienes buscan la auténtica experiencia de playa salvadoreña sin el turismo masificado.",
+        tags: ["Tranquila", "Oriente", "Virgen", "Natural"],
+        depto: "San Miguel", dificultad: "Apta para todos", epoca: "Nov–Mar", actividades: "Natación, pesca, descanso"
+      },
+      {
+        name: "Los Cóbanos", emoji: "🐠", categoria: "Playas", subcat: "familia",
+        bg: "linear-gradient(135deg, #0d3a5c 0%, #082539 100%)",
+        image: "https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=600&auto=format&fit=crop&q=80",
+        desc: "El único arrecife coralino de El Salvador. Un tesoro marino con aguas cristalinas ideales para snorkel y buceo en contacto con vida marina única.",
+        desc2: "Los Cóbanos alberga el arrecife coralino más importante de la costa pacífica centroamericana. El Área Natural Protegida protege cientos de especies marinas.",
+        tags: ["Arrecife", "Snorkel", "Buceo", "Naturaleza"],
+        depto: "Sonsonate", dificultad: "Intermedio (snorkel/buceo)", epoca: "Nov–Abr", actividades: "Snorkel, buceo, observación marina"
+      },
+      {
+        name: "Playa Las Flores", emoji: "🌸", categoria: "Playas", subcat: "surf",
+        bg: "linear-gradient(135deg, #1e0a3d 0%, #12062a 100%)",
+        image: "https://images.unsplash.com/photo-1431794062232-2a99a5441887?w=600&auto=format&fit=crop&q=80",
+        desc: "Playa de clase mundial para el surf, considerada una de las mejores del mundo según revistas especializadas. Ola perfecta de derecha e izquierda.",
+        desc2: "Las Flores genera olas consistentes de 1 a 3 metros que rompen sobre un fondo rocoso. Es un secreto cada vez menos guardado del surf internacional.",
+        tags: ["Surf mundial", "Clase A", "Exclusiva", "Ola derecha"],
+        depto: "San Miguel", dificultad: "Avanzado", epoca: "Mar–Oct (surf), Nov–Feb (visita)", actividades: "Surf de alta competencia"
+      },
+      {
+        name: "Playa El Espino", emoji: "🎣", categoria: "Playas", subcat: "pesca",
+        bg: "linear-gradient(135deg, #1a3d1a 0%, #0d2a0d 100%)",
+        image: "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=600&auto=format&fit=crop&q=80",
+        desc: "Extensa playa de arena fina en el oriente, conocida por la pesca artesanal. Los pescadores salen al amanecer en coloridas lanchas en una imagen icónica.",
+        desc2: "El Espino es un pueblo de pescadores donde puedes ver el trabajo artesanal, comprar mariscos frescos directamente del mar y disfrutar de atardeceres espectaculares.",
+        tags: ["Pesca", "Artesanal", "Auténtico", "Mariscos"],
+        depto: "Usulután", dificultad: "Apta para todos", epoca: "Todo el año", actividades: "Pesca, gastronomía, fotografía"
+      },
+      {
+        name: "Playa Mizata", emoji: "🏖️", categoria: "Playas", subcat: "tranquila",
+        bg: "linear-gradient(135deg, #0a2d0a 0%, #061e06 100%)",
+        image: "https://images.unsplash.com/photo-1468413253725-0d5181091126?w=600&auto=format&fit=crop&q=80",
+        desc: "Una joya escondida en el occidente: rodeada de acantilados y vegetación tropical. Playa semi-privada con aguas limpias y ambiente natural preservado.",
+        desc2: "Mizata es una de las playas menos desarrolladas de El Salvador, lo que la convierte en un destino ideal para quienes buscan naturaleza pura y tranquilidad total.",
+        tags: ["Escondida", "Pura", "Acantilados", "Virgen"],
+        depto: "La Libertad / Sonsonate", dificultad: "Acceso moderado", epoca: "Nov–Abr", actividades: "Surf, senderismo, fotografía"
+      },
+      {
+        name: "Playa San Diego", emoji: "🌊", categoria: "Playas", subcat: "familia",
+        bg: "linear-gradient(135deg, #1a2a4a 0%, #0d1a35 100%)",
+        image: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&auto=format&fit=crop&q=80",
+        desc: "Playa de arena dorada con olas moderadas, ideal para familias con niños. Cuenta con servicios básicos y acceso fácil desde San Salvador.",
+        desc2: "San Diego es una playa muy popular entre los salvadoreños por ser accesible y ofrecer un ambiente familiar y seguro, con varios restaurantes y facilidades.",
+        tags: ["Familiar", "Arena dorada", "Accesible", "Olas moderadas"],
+        depto: "La Libertad", dificultad: "Fácil", epoca: "Todo el año", actividades: "Natación, recreación familiar"
+      },
+      {
+        name: "Puerto La Libertad", emoji: "🦞", categoria: "Playas", subcat: "pesca",
+        bg: "linear-gradient(135deg, #2a1a0a 0%, #1a0f06 100%)",
+        image: "https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=600&auto=format&fit=crop&q=80",
+        desc: "El puerto pesquero más famoso de El Salvador. El malecón es famoso por sus mariscos frescos y el bullicioso mercado de pescadores locales.",
+        desc2: "Más que una playa, La Libertad es una experiencia cultural. Su mercado de mariscos es legendario, y el malecón ofrece ceviche, pupusas y vistas al mar.",
+        tags: ["Mariscos", "Puerto", "Gastronomía", "Mercado"],
+        depto: "La Libertad", difficulty: "Fácil", epoca: "Todo el año", actividades: "Gastronomía, mercado, muelle"
+      },
+      {
+        name: "Playa El Majahual", emoji: "🌺", categoria: "Playas", subcat: "tranquila",
+        bg: "linear-gradient(135deg, #0a3d2e 0%, #062a1e 100%)",
+        image: "https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?w=600&auto=format&fit=crop&q=80",
+        desc: "Playa tranquila con palmeras y poca afluencia turística. Perfecta para descansar, leer y conectar con la naturaleza en un ambiente sin aglomeraciones.",
+        desc2: "El Majahual es conocida por su tranquilidad y la amabilidad de sus habitantes. Es un destino ideal para quien quiere escapar del ritmo acelerado de la ciudad.",
+        tags: ["Tranquila", "Palmeras", "Descanso", "Local"],
+        depto: "La Libertad", dificultad: "Apta para todos", epoca: "Nov–Abr", actividades: "Descanso, natación, hamaca"
+      },
+      {
+        name: "Playa Metalío", emoji: "🎭", categoria: "Playas", subcat: "familia",
+        bg: "linear-gradient(135deg, #3d1a3d 0%, #2a0f2a 100%)",
+        image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&auto=format&fit=crop&q=80",
+        desc: "Playa extensa con arena gris volcánica en el occidente del país. Conocida por sus atardeceres dramáticos y la vista al Volcán de Izalco.",
+        desc2: "Metalío ofrece una vista única: la playa de arena oscura con el Volcán de Izalco al fondo. Un escenario fotográfico incomparable especialmente al atardecer.",
+        tags: ["Volcán", "Atardecer", "Fotografía", "Occidente"],
+        depto: "Sonsonate", dificultad: "Apta para todos", epoca: "Nov–Mar", actividades: "Fotografía, natación, senderismo"
+      }
+    ];
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    setupFilter(playas, 'cardsContainer', 'searchInput', filterBtns);
+  </script>
+</body>
+</html>

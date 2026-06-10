@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscar — Discover SV</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    .page-header {
+      background: linear-gradient(160deg, #0e1117 0%, #121826 100%);
+      min-height: auto;
+      padding: 140px 0 60px;
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 80%, rgba(201, 168, 76, 0.08) 0%, transparent 60%);
+    }
+
+    section.content {
+      padding: 40px 0 100px;
+    }
+
+    .search-hero {
+      background: var(--dark-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .search-big {
+      display: flex;
+      gap: 0;
+      border-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .search-big input {
+      flex: 1;
+      padding: 18px 28px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 1.1rem;
+      border: none;
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .search-big input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-big button {
+      padding: 18px 32px;
+      background: var(--gold);
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background var(--transition);
+    }
+
+    .search-big button:hover {
+      background: var(--gold-light);
+    }
+
+    .cat-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all var(--transition);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .cat-pill:hover {
+      border-color: rgba(201, 168, 76, 0.3);
+      color: var(--text);
+    }
+
+    .cat-pill.active {
+      background: var(--gold);
+      color: var(--dark);
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .results-count {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .results-count strong {
+      color: var(--gold);
+    }
+
+    .sort-select {
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: var(--dark-2);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      outline: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo">DISCOVER<span>SV</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="playas.html">Playas</a></li>
+        <li><a href="montanas.html">Montañas</a></li>
+        <li><a href="ciudades.html">Ciudades</a></li>
+        <li><a href="naturaleza.html">Naturaleza</a></li>
+        <li><a href="cultura.html">Cultura</a></li>
+        <li><a href="buscar.html" class="btn-search-nav active">🔍 Buscar</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container" style="position:relative;z-index:2;">
+      <span class="eyebrow">🔍 Explorador</span>
+      <h1>Busca tu <em>Destino</em></h1>
+      <p>Todos los destinos turísticos de El Salvador en un solo lugar.</p>
+    </div>
+  </header>
+
+  <section class="content">
+    <div class="container">
+      <div class="search-hero">
+        <div class="search-big">
+          <input type="text" id="mainSearch" placeholder="Busca playas, volcanes, ciudades…" autocomplete="off" />
+          <button onclick="doSearch()">Buscar</button>
+        </div>
+        <div class="cat-filters" id="catFilters">
+          <button class="cat-pill active" data-cat="todos">🗺️ Todos</button>
+          <button class="cat-pill" data-cat="Playas">🌊 Playas</button>
+          <button class="cat-pill" data-cat="Montañas">🌋 Montañas</button>
+          <button class="cat-pill" data-cat="Ciudades">🏙️ Ciudades</button>
+          <button class="cat-pill" data-cat="Naturaleza">🌿 Naturaleza</button>
+          <button class="cat-pill" data-cat="Cultura">🎭 Cultura</button>
+        </div>
+      </div>
+      <div class="results-header">
+        <div class="results-count" id="resultsCount">Cargando destinos…</div>
+        <select class="sort-select" id="sortSelect" onchange="applyAll()">
+          <option value="default">Ordenar por: Relevancia</option>
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+          <option value="categoria">Por categoría</option>
+        </select>
+      </div>
+      <div class="dest-grid" id="cardsContainer"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand"><span class="logo">DISCOVER<em>SV</em></span>
+          <p>Tu guía turística digital de El Salvador.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Destinos</h4>
+          <ul>
+            <li><a href="playas.html">Playas</a></li>
+            <li><a href="montanas.html">Montañas</a></li>
+            <li><a href="ciudades.html">Ciudades</a></li>
+            <li><a href="naturaleza.html">Naturaleza</a></li>
+            <li><a href="cultura.html">Cultura</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Info</h4>
+          <ul>
+            <li><a href="../index.html">Inicio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Discover SV — Proyecto académico 🇸🇻</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // ALL DESTINATIONS COMBINED
+    const allDestinos = [
+      // PLAYAS
+      { name: "El Tunco", emoji: "🏄", categoria: "Playas", bg: "linear-gradient(135deg,#0d3d6e,#0a2847)", image: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600&auto=format&fit=crop&q=80", desc: "El destino surf más famoso de El Salvador. Olas potentes y consistentes, rodeadas de rocas volcánicas.", desc2: "La Bocana es su famosa ola izquierda. Ambiente bohemio con hostales, bares y restaurantes.", tags: ["Surf", "Bohemio", "Mochilero"], depto: "La Libertad", dificultad: "Intermedios/avanzados", epoca: "Nov–Abr", actividades: "Surf, snorkel, vida nocturna" },
+      { name: "El Zonte", emoji: "🌊", categoria: "Playas", bg: "linear-gradient(135deg,#0a2e50,#071e38)", image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&auto=format&fit=crop&q=80", desc: "'Playa Bitcoin'. Ambiente hippie, ola izquierda ideal para intermedios y comunidad creativa.", desc2: "Primer lugar del mundo en adoptar Bitcoin como moneda de uso cotidiano.", tags: ["Bitcoin", "Surf", "Hippie"], depto: "La Libertad", dificultad: "Principiantes-intermedios", epoca: "Oct–Mar", actividades: "Surf, yoga, arte" },
+      { name: "La Costa del Sol", emoji: "🌴", categoria: "Playas", bg: "linear-gradient(135deg,#1a4a2e,#0d2e1c)", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&auto=format&fit=crop&q=80", desc: "La playa más popular para familias. Aguas calmadas, 15 km de arena y variedad de servicios.", tags: ["Familias", "Accesible", "Mariscos"], depto: "La Paz", dificultad: "Apta para todos", epoca: "Todo el año", actividades: "Natación, kayak, restaurantes" },
+      { name: "El Cuco", emoji: "🌅", categoria: "Playas", bg: "linear-gradient(135deg,#3d1a0a,#2a1108)", image: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=600&auto=format&fit=crop&q=80", desc: "Playa virgen del oriente. Aguas calmadas y tranquilidad lejos del turismo masificado.", tags: ["Tranquila", "Oriente", "Virgen"], depto: "San Miguel", dificultad: "Apta para todos", epoca: "Nov–Mar", actividades: "Natación, pesca, descanso" },
+      { name: "Los Cóbanos", emoji: "🐠", categoria: "Playas", bg: "linear-gradient(135deg,#0d3a5c,#082539)", image: "https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=600&auto=format&fit=crop&q=80", desc: "El único arrecife coralino de El Salvador. Ideal para snorkel y buceo.", tags: ["Arrecife", "Snorkel", "Buceo"], depto: "Sonsonate", dificultad: "Intermedio", epoca: "Nov–Abr", actividades: "Snorkel, buceo" },
+      { name: "Las Flores", emoji: "🌸", categoria: "Playas", bg: "linear-gradient(135deg,#1e0a3d,#12062a)", image: "https://images.unsplash.com/photo-1431794062232-2a99a5441887?w=600&auto=format&fit=crop&q=80", desc: "Playa de clase mundial para el surf. Reconocida por revistas especializadas internacionales.", tags: ["Surf mundial", "Clase A", "Exclusiva"], depto: "San Miguel", dificultad: "Avanzado", epoca: "Mar–Oct", actividades: "Surf de alta competencia" },
+      { name: "El Espino", emoji: "🎣", categoria: "Playas", bg: "linear-gradient(135deg,#1a3d1a,#0d2a0d)", image: "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=600&auto=format&fit=crop&q=80", desc: "Playa de pesca artesanal. Los pescadores salen al amanecer en coloridas lanchas.", tags: ["Pesca", "Artesanal", "Auténtico"], depto: "Usulután", dificultad: "Apta para todos", epoca: "Todo el año", actividades: "Pesca, gastronomía" },
+      { name: "Mizata", emoji: "🏖️", categoria: "Playas", bg: "linear-gradient(135deg,#0a2d0a,#061e06)", image: "https://images.unsplash.com/photo-1468413253725-0d5181091126?w=600&auto=format&fit=crop&q=80", desc: "Joya escondida entre acantilados y vegetación tropical. Semi-privada y prístina.", tags: ["Escondida", "Pura", "Acantilados"], depto: "La Libertad/Sonsonate", dificultad: "Acceso moderado", epoca: "Nov–Abr", actividades: "Surf, senderismo" },
+      { name: "Puerto La Libertad", emoji: "🦞", categoria: "Playas", bg: "linear-gradient(135deg,#2a1a0a,#1a0f06)", image: "https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=600&auto=format&fit=crop&q=80", desc: "Puerto pesquero famoso por su malecón de mariscos y el mercado de pescadores.", tags: ["Mariscos", "Puerto", "Gastronomía"], depto: "La Libertad", dificultad: "Fácil", epoca: "Todo el año", actividades: "Gastronomía, mercado" },
+      { name: "Metalío", emoji: "🌋", categoria: "Playas", bg: "linear-gradient(135deg,#3d1a3d,#2a0f2a)", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&auto=format&fit=crop&q=80", desc: "Arena volcánica gris con vistas al Volcán de Izalco. Atardeceres dramáticos únicos.", tags: ["Volcán", "Atardecer", "Fotografía"], depto: "Sonsonate", dificultad: "Apta para todos", epoca: "Nov–Mar", actividades: "Fotografía, natación" },
+      // MONTAÑAS
+      { name: "Volcán Santa Ana", emoji: "🌋", categoria: "Montañas", bg: "linear-gradient(135deg,#1a3d1a,#0d2a0d)", image: "https://images.unsplash.com/photo-1596436889106-be35e843f974?w=600&auto=format&fit=crop&q=80", desc: "El volcán más alto (2,381 m) con laguna turquesa en su cráter. Guía obligatorio.", tags: ["2381 msnm", "Laguna", "Guía obligatorio"], depto: "Santa Ana/Sonsonate", dificultad: "Difícil (5–6h)", epoca: "Nov–Abr", actividades: "Senderismo, fotografía" },
+      { name: "Volcán de Izalco", emoji: "🔥", categoria: "Montañas", bg: "linear-gradient(135deg,#3d1a0a,#2a1108)", image: "https://images.unsplash.com/photo-1600298882283-40b4dca8a211?w=600&auto=format&fit=crop&q=80", desc: "El Faro del Pacífico. Activo por siglos, cono perfecto y negro icónico.", tags: ["Faro del Pacífico", "Activo", "Histórico"], depto: "Sonsonate", dificultad: "Difícil (4–5h)", epoca: "Nov–Abr", actividades: "Senderismo extremo" },
+      { name: "Cerro Verde", emoji: "🌿", categoria: "Montañas", bg: "linear-gradient(135deg,#0d3d1a,#082a10)", image: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&auto=format&fit=crop&q=80", desc: "Volcán extinto con bosque nuboso. Senderos accesibles con vistas a volcanes vecinos.", tags: ["Bosque nuboso", "Familiar", "Mirador"], depto: "Sonsonate/Santa Ana", dificultad: "Fácil-Moderado", epoca: "Todo el año", actividades: "Senderismo, ornitología" },
+      { name: "Cerro El Pital", emoji: "❄️", categoria: "Montañas", bg: "linear-gradient(135deg,#0a1a3d,#060f2a)", image: "https://images.unsplash.com/photo-1486916856992-e4db22c8df33?w=600&auto=format&fit=crop&q=80", desc: "El punto más alto de El Salvador (2,730 m). Bosque de pino, escarcha y amanecer mágico.", tags: ["Más alto SV", "2730 msnm", "Escarcha"], depto: "Chalatenango", dificultad: "Moderado", epoca: "Nov–Mar", actividades: "Camping, observation estrellas" },
+      { name: "El Imposible (Parque)", emoji: "🦋", categoria: "Montañas", bg: "linear-gradient(135deg,#1a3d0a,#0f2806)", image: "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=600&auto=format&fit=crop&q=80", desc: "El bosque más biodiverso de El Salvador. Jaguares, 400 mariposas y ríos con posas.", tags: ["Biodiversidad", "Bosque primario", "Fauna"], depto: "Ahuachapán", dificultad: "Moderado-Difícil", epoca: "Nov–Abr", actividades: "Senderismo, nado" },
+      { name: "Laguna de Alegría", emoji: "💚", categoria: "Montañas", bg: "linear-gradient(135deg,#0a3d1a,#062a10)", image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&auto=format&fit=crop&q=80", desc: "Laguna cratérica de color verde esmeralda único. Propiedades minerales y azufradas.", tags: ["Laguna verde", "Única", "Volcán Tecapa"], depto: "Usulután", dificultad: "Moderado", epoca: "Nov–Abr", actividades: "Senderismo, fotografía" },
+      { name: "Bosque Montecristo", emoji: "🌲", categoria: "Montañas", bg: "linear-gradient(135deg,#0a2a1a,#061a10)", image: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=600&auto=format&fit=crop&q=80", desc: "Bosque virgen en el trifinio El Salvador-Honduras-Guatemala. Árboles centenarios.", tags: ["Trifinio", "Bosque virgen", "Protegido"], depto: "Santa Ana (Metapán)", dificultad: "Difícil (restringido)", epoca: "Nov–Mar", actividades: "Fauna, senderismo guiado" },
+      { name: "La Palma", emoji: "🎨", categoria: "Montañas", bg: "linear-gradient(135deg,#2a1a3d,#1a0f2a)", image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&auto=format&fit=crop&q=80", desc: "Pueblo-galería en las montañas. Arte naif, artesanías coloridas y clima fresco.", tags: ["Arte naif", "Artesanías", "Fresco"], depto: "Chalatenango", dificultad: "Fácil", epoca: "Todo el año", actividades: "Arte, artesanías, gastronomía" },
+      // CIUDADES
+      { name: "San Salvador", emoji: "🏙️", categoria: "Ciudades", bg: "linear-gradient(135deg,#2a1a0a,#1a0f06)", image: "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?w=600&auto=format&fit=crop&q=80", desc: "Capital vibrante con museos, gastronomía, Zona Rosa y arquitectura colonial e histórica.", tags: ["Capital", "Museos", "Gastronomía"], depto: "San Salvador", dificultad: "Fácil", epoca: "Todo el año", actividades: "Cultura, compras, museos" },
+      { name: "Santa Ana", emoji: "⛪", categoria: "Ciudades", bg: "linear-gradient(135deg,#1a0a2a,#0f061a)", image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600&auto=format&fit=crop&q=80", desc: "Segunda ciudad del país con el Teatro Nacional más bello de Centroamérica.", tags: ["Teatro Nacional", "Colonial", "Cafés"], depto: "Santa Ana", dificultad: "Fácil", epoca: "Todo el año", actividades: "Historia, teatro" },
+      { name: "Suchitoto", emoji: "🎭", categoria: "Ciudades", bg: "linear-gradient(135deg,#3d1a0a,#2a1108)", image: "https://images.unsplash.com/photo-1605538032432-a9f0c8d9baac?w=600&auto=format&fit=crop&q=80", desc: "El pueblo colonial más fotogénico. Calles adoquinadas, arte y vista al lago Suchitlán.", tags: ["Colonial", "Arte", "Lago"], depto: "Cuscatlán", dificultad: "Fácil", epoca: "Todo el año", actividades: "Arte, fotografía, kayak" },
+      { name: "Juayúa", emoji: "🍽️", categoria: "Ciudades", bg: "linear-gradient(135deg,#0a1a3d,#06102a)", image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&auto=format&fit=crop&q=80", desc: "Capital gastronómica de la Ruta de las Flores con feria cada fin de semana.", tags: ["Gastronomía", "Festival", "Fresco"], depto: "Sonsonate", dificultad: "Fácil", epoca: "Todo el año", actividades: "Gastronomía, cataratas" },
+      { name: "Apaneca", emoji: "☕", categoria: "Ciudades", bg: "linear-gradient(135deg,#0a2a0a,#061a06)", image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&auto=format&fit=crop&q=80", desc: "El municipio más frío de El Salvador. Café premium, lagunas y flores en las montañas.", tags: ["Café", "Lagunas", "Frío"], depto: "Ahuachapán", dificultad: "Fácil", epoca: "Todo el año", actividades: "Turismo rural, café" },
+      { name: "Ataco", emoji: "🌺", categoria: "Ciudades", bg: "linear-gradient(135deg,#1a0a2a,#100614)", image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600&auto=format&fit=crop&q=80", desc: "El pueblo más colorido del país. Murales gigantes, artesanías y ambiente bohemio.", tags: ["Murales", "Artesanías", "Colorido"], depto: "Ahuachapán", dificultad: "Fácil", epoca: "Todo el año", actividades: "Arte, compras, fotografía" },
+      // NATURALEZA
+      { name: "Lago de Coatepeque", emoji: "💙", categoria: "Naturaleza", bg: "linear-gradient(135deg,#0d2e5c,#081e3d)", image: "https://images.unsplash.com/photo-1528164344705-47542687000d?w=600&auto=format&fit=crop&q=80", desc: "El lago cratérico más hermoso del país. Aguas azul zafiro perfectas para nadar y kayak.", tags: ["Cratérico", "Kayak", "Bello"], depto: "Santa Ana", dificultad: "Fácil", epoca: "Todo el año", actividades: "Natación, kayak, pesca" },
+      { name: "Lago de Ilopango", emoji: "🌊", categoria: "Naturaleza", bg: "linear-gradient(135deg,#0a2a3d,#06192a)", image: "https://images.unsplash.com/photo-1433832597046-4f10e10ac764?w=600&auto=format&fit=crop&q=80", desc: "El lago más grande de El Salvador. Formado por la mayor erupción maya de la historia.", tags: ["Más grande SV", "Historia", "Deportes"], depto: "San Salvador", dificultad: "Fácil", epoca: "Todo el año", actividades: "Pesca, natación, buceo" },
+      { name: "Los Chorros", emoji: "💦", categoria: "Naturaleza", bg: "linear-gradient(135deg,#0a3d1a,#062a10)", image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&auto=format&fit=crop&q=80", desc: "Cuatro cascadas y posas naturales turquesa. El balneario más popular del país.", tags: ["Cascadas", "Posas", "Familiar"], depto: "La Libertad", dificultad: "Fácil", epoca: "Todo el año", actividades: "Natación, picnic" },
+      { name: "Bahía de Jiquilisco", emoji: "🦩", categoria: "Naturaleza", bg: "linear-gradient(135deg,#0a2a1a,#061a10)", image: "https://images.unsplash.com/photo-1500485035595-cbe6f645feb1?w=600&auto=format&fit=crop&q=80", desc: "Manglar más grande de Centroamérica. UNESCO. Manatíes, cocodrilos y tortugas marinas.", tags: ["Manglar", "UNESCO", "Manatíes"], depto: "Usulután", dificultad: "Fácil (tour)", epoca: "Oct–Feb", actividades: "Tour lancha, tortugas" },
+      { name: "El Jocotal", emoji: "🦢", categoria: "Naturaleza", bg: "linear-gradient(135deg,#1a2a0a,#101a06)", image: "https://images.unsplash.com/photo-1480044965905-02098d419e96?w=600&auto=format&fit=crop&q=80", desc: "Humedal Ramsar con miles de aves migratorias de Norteamérica. Paraíso ornitológico.", tags: ["Ramsar", "Aves", "Ornitología"], depto: "San Miguel", dificultad: "Fácil", epoca: "Nov–Mar", actividades: "Birdwatching, fotografía" },
+      // CULTURA
+      { name: "Joya de Cerén", emoji: "🏺", categoria: "Cultura", bg: "linear-gradient(135deg,#3d2a0a,#2a1c06)", image: "https://images.unsplash.com/photo-1518638150341-f706e86654de?w=600&auto=format&fit=crop&q=80", desc: "La Pompeya de América. Pueblo maya preservado por cenizas volcánicas. UNESCO.", tags: ["UNESCO", "Maya", "600 d.C."], depto: "La Libertad", dificultad: "Fácil", epoca: "Todo el año", actividades: "Visita guiada, museo" },
+      { name: "Tazumal", emoji: "⛩️", categoria: "Cultura", bg: "linear-gradient(135deg,#2a1a0a,#1a1006)", image: "https://images.unsplash.com/photo-1585728748176-455ac5eed962?w=600&auto=format&fit=crop&q=80", desc: "Las ruinas precolombinas más importantes del país. Pirámide escalonada de 24 metros.", tags: ["Pirámide", "Maya", "Museo"], depto: "Santa Ana (Chalchuapa)", dificultad: "Fácil", epoca: "Mar–Dom", actividades: "Arqueología, museo" },
+      { name: "San Andrés", emoji: "🏛️", categoria: "Cultura", bg: "linear-gradient(135deg,#1a2a3d,#0d1a2a)", image: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=600&auto=format&fit=crop&q=80", desc: "Capital de un señorío precolombino con pirámides y plaza ceremonial. Excavaciones activas.", tags: ["Pirámides", "Señorío", "Museo"], depto: "La Libertad", dificultad: "Fácil", epoca: "Todo el año", actividades: "Arqueología, educativo" },
+      { name: "MARTE", emoji: "🖼️", categoria: "Cultura", bg: "linear-gradient(135deg,#0a0a2a,#06061a)", image: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=600&auto=format&fit=crop&q=80", desc: "Principal museo de arte de El Salvador. Arte moderno y contemporáneo salvadoreño.", tags: ["Arte moderno", "Museo", "Exposiciones"], depto: "San Salvador", dificultad: "Fácil", epoca: "Mar–Dom", actividades: "Arte, exposiciones, talleres" },
+      { name: "Ruta de las Flores", emoji: "🌸", categoria: "Cultura", bg: "linear-gradient(135deg,#3d0a3d,#2a062a)", image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=600&auto=format&fit=crop&q=80", desc: "36 km de arte, artesanías, café y flores a través de cinco encantadores pueblos.", tags: ["Artesanías", "Café", "Flores"], depto: "Sonsonate/Ahuachapán", dificultad: "Fácil", epoca: "Todo el año", actividades: "Arte, gastronomía, naturaleza" }
+    ];
+
+    let activeCategory = 'todos';
+    let searchQuery = '';
+
+    function applyAll() {
+      let results = allDestinos;
+      if (activeCategory !== 'todos') {
+        results = results.filter(d => d.categoria === activeCategory);
+      }
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        results = results.filter(d =>
+          d.name.toLowerCase().includes(q) ||
+          d.desc.toLowerCase().includes(q) ||
+          (d.tags || []).some(t => t.toLowerCase().includes(q)) ||
+          (d.depto || '').toLowerCase().includes(q) ||
+          d.categoria.toLowerCase().includes(q)
+        );
+      }
+      const sort = document.getElementById('sortSelect').value;
+      if (sort === 'az') results.sort((a, b) => a.name.localeCompare(b.name));
+      if (sort === 'za') results.sort((a, b) => b.name.localeCompare(a.name));
+      if (sort === 'categoria') results.sort((a, b) => a.categoria.localeCompare(b.categoria));
+
+      const countEl = document.getElementById('resultsCount');
+      countEl.innerHTML = `<strong>${results.length}</strong> destino${results.length !== 1 ? 's' : ''} encontrado${results.length !== 1 ? 's' : ''}`;
+      renderCards(results, 'cardsContainer');
+    }
+
+    function doSearch() {
+      searchQuery = document.getElementById('mainSearch').value;
+      applyAll();
+    }
+
+    // Category pills
+    document.querySelectorAll('.cat-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCategory = pill.dataset.cat;
+        applyAll();
+      });
+    });
+
+    // Search input live
+    document.getElementById('mainSearch').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      applyAll();
+    });
+    document.getElementById('mainSearch').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') doSearch();
+    });
+
+    // Check URL param
+    const urlParams = new URLSearchParams(window.location.search);
+    const qParam = urlParams.get('q');
+    if (qParam) {
+      document.getElementById('mainSearch').value = qParam;
+      searchQuery = qParam;
+    }
+
+    applyAll();
+  </script>
+</body>
+
+</html>

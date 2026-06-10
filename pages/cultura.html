@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cultura y Arte — Discover SV</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    .page-header { background: linear-gradient(160deg, #1a0a08 0%, #261008 40%, #1a0a04 100%); }
+    .page-header::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 60%, rgba(180,100,30,0.2) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 30%, rgba(139,90,43,0.12) 0%, transparent 50%);
+    }
+    .filter-btn { transition: all var(--transition); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    .filter-btn:hover, .filter-btn.active { background: #8b5a2b !important; color: #fff !important; border-color: #8b5a2b !important; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+    .filter-btn {
+      padding: 8px 18px; border-radius: 20px; font-size: 0.85rem; font-weight: 500;
+      background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.08);
+    }
+    .search-wrap { margin-bottom: 20px; }
+    .search-wrap input {
+      width: 100%; max-width: 420px; padding: 12px 20px; border-radius: 30px;
+      background: var(--dark-2); color: var(--text); border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.95rem; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color var(--transition);
+    }
+    .search-wrap input:focus { border-color: #8b5a2b; }
+    .search-wrap input::placeholder { color: var(--text-muted); }
+    section.content { padding: 60px 0 100px; }
+    .tip-banner {
+      background: linear-gradient(135deg, rgba(139,90,43,0.12), rgba(201,168,76,0.08));
+      border: 1px solid rgba(139,90,43,0.25); border-radius: var(--radius);
+      padding: 20px 24px; margin-bottom: 48px; display: flex; gap: 16px; align-items: center;
+    }
+    .tip-banner span { font-size: 1.5rem; }
+    .tip-banner p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+    .tip-banner strong { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo">DISCOVER<span>SV</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="playas.html">Playas</a></li>
+        <li><a href="montanas.html">Montañas</a></li>
+        <li><a href="ciudades.html">Ciudades</a></li>
+        <li><a href="naturaleza.html">Naturaleza</a></li>
+        <li><a href="cultura.html" class="active">Cultura</a></li>
+        <li><a href="buscar.html" class="btn-search-nav">🔍 Buscar</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container" style="position:relative;z-index:2;">
+      <span class="eyebrow">🎭 Patrimonio</span>
+      <h1>Cultura y Arte <em>Salvadoreño</em></h1>
+      <p>Raíces mayas, tradiciones coloniales y arte contemporáneo. La cultura salvadoreña es una síntesis única de pueblos y épocas que se fusionaron en este pequeño gran país.</p>
+    </div>
+  </header>
+
+  <section class="content">
+    <div class="container">
+      <div class="tip-banner">
+        <span>🏛️</span>
+        <p><strong>Tip de viaje:</strong> El Salvador tiene dos sitios Patrimonio de la Humanidad UNESCO: Joya de Cerén y Tazumal. Los museos nacionales ofrecen entrada a precios accesibles. Los festivales culturales son gratuitos y muy vividos.</p>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar sitio cultural, museo o festival…"/>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="arqueología">🏺 Arqueología</button>
+        <button class="filter-btn" data-filter="museo">🖼️ Museos</button>
+        <button class="filter-btn" data-filter="arte">🎨 Arte</button>
+        <button class="filter-btn" data-filter="festival">🎉 Festivales</button>
+      </div>
+      <div class="dest-grid" id="cardsContainer"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand"><span class="logo">DISCOVER<em>SV</em></span><p>Tu guía turística digital de El Salvador.</p></div>
+        <div class="footer-links"><h4>Destinos</h4><ul><li><a href="playas.html">Playas</a></li><li><a href="montanas.html">Montañas</a></li><li><a href="ciudades.html">Ciudades</a></li><li><a href="naturaleza.html">Naturaleza</a></li><li><a href="cultura.html">Cultura</a></li></ul></div>
+        <div class="footer-links"><h4>Info</h4><ul><li><a href="../index.html">Inicio</a></li><li><a href="buscar.html">Buscar</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© 2024 Discover SV — Proyecto académico 🇸🇻</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const cultura = [
+      {
+        name: "Joya de Cerén", emoji: "🏺", categoria: "Cultura", subcat: "arqueología",
+        bg: "linear-gradient(135deg, #3d2a0a 0%, #2a1c06 100%)",
+        image: "https://images.unsplash.com/photo-1518638150341-f706e86654de?w=600&auto=format&fit=crop&q=80",
+        desc: "La 'Pompeya de América'. Un asentamiento maya preservado por las cenizas del Volcán Loma Caldera hace 1,400 años. Patrimonio de la Humanidad UNESCO desde 1993.",
+        desc2: "Joya de Cerén es única en el mundo: preservó la vida cotidiana de una comunidad maya del siglo VI. Se encontraron alimentos, herramientas, colores y estructuras intactas bajo metros de ceniza volcánica.",
+        tags: ["UNESCO", "Maya", "600 d.C.", "Único en mundo"],
+        depto: "La Libertad (San Juan Opico)", dificultad: "Fácil", epoca: "Todo el año", actividades: "Visita guiada, museo, fotografía"
+      },
+      {
+        name: "Tazumal", emoji: "⛩️", categoria: "Cultura", subcat: "arqueología",
+        bg: "linear-gradient(135deg, #2a1a0a 0%, #1a1006 100%)",
+        image: "https://images.unsplash.com/photo-1585728748176-455ac5eed962?w=600&auto=format&fit=crop&q=80",
+        desc: "Las ruinas precolombinas más grandes e importantes de El Salvador. La pirámide escalonada de 24 metros fue un centro ceremonial maya de importancia regional.",
+        desc2: "Tazumal (en quiché: 'lugar donde se quemaron las víctimas') fue habitado desde 5000 a.C. hasta 1200 d.C. La pirámide fue construida en varias etapas. El museo in situ exhibe piezas únicas incluyendo una estatua de Xipe Tótec.",
+        tags: ["Pirámide", "Maya", "5000 a.C.", "Museo in situ"],
+        depto: "Santa Ana (Chalchuapa)", dificultad: "Fácil", epoca: "Todo el año (mar-dom)", actividades: "Arqueología, museo, fotografía"
+      },
+      {
+        name: "San Andrés", emoji: "🏛️", categoria: "Cultura", subcat: "arqueología",
+        bg: "linear-gradient(135deg, #1a2a3d 0%, #0d1a2a 100%)",
+        image: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=600&auto=format&fit=crop&q=80",
+        desc: "Uno de los sitios arqueológicos más grandes de El Salvador. Capital de un señorío precolombino, con pirámides y una plaza central que rivalizaba con Tazumal.",
+        desc2: "San Andrés fue un importante centro político y religioso del 600 al 900 d.C. Las excavaciones continúan revelando nuevas estructuras. El museo exhibe cerámica policromada y objetos cotidianos de extraordinaria calidad.",
+        tags: ["Capital precolombina", "Pirámides", "Plaza", "Museo"],
+        depto: "La Libertad (Ciudad Arce)", dificultad: "Fácil", epoca: "Todo el año", actividades: "Arqueología, museo, educativo"
+      },
+      {
+        name: "MARTE — Museo de Arte", emoji: "🖼️", categoria: "Cultura", subcat: "museo",
+        bg: "linear-gradient(135deg, #0a0a2a 0%, #06061a 100%)",
+        image: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=600&auto=format&fit=crop&q=80",
+        desc: "El principal museo de arte de El Salvador. Colección permanente de arte salvadoreño del siglo XX con obras de Valero Lecha, Carlos Cañas y Julia Díaz.",
+        desc2: "MARTE es el referente del arte contemporáneo y moderno en El Salvador. Sus exposiciones temporales traen artistas internacionales de renombre. El edificio mismo es una obra de arquitectura moderna.",
+        tags: ["Arte moderno", "Permanente", "Temporal", "Educativo"],
+        depto: "San Salvador", dificultad: "Fácil", epoca: "Mar–Dom (cerrado lun)", actividades: "Arte, exposiciones, talleres"
+      },
+      {
+        name: "Museo Nacional de Antropología", emoji: "🏺", categoria: "Cultura", subcat: "museo",
+        bg: "linear-gradient(135deg, #3d1a0a 0%, #2a1108 100%)",
+        image: "https://images.unsplash.com/photo-1518638150341-f706e86654de?w=600&auto=format&fit=crop&q=80",
+        desc: "El MUNA es el museo más completo sobre la historia y culturas de El Salvador desde la prehistoria hasta la modernidad. Piezas arqueológicas únicas en el mundo.",
+        desc2: "El MUNA tiene colecciones arqueológicas de todas las culturas que habitaron El Salvador: Olmecas, Mayas, Pipiles y coloniales. La escultura del Dios del Maíz es una de las piezas más valiosas.",
+        tags: ["Arqueología", "Historia", "Pipil", "Maya-Olmeca"],
+        depto: "San Salvador", dificultad: "Fácil", epoca: "Mar–Dom", actividades: "Aprendizaje, arqueología, fotografía"
+      },
+      {
+        name: "Ruta de las Flores", emoji: "🌸", categoria: "Cultura", subcat: "arte",
+        bg: "linear-gradient(135deg, #3d0a3d 0%, #2a062a 100%)",
+        image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=600&auto=format&fit=crop&q=80",
+        desc: "Un recorrido de 36 km a través de cuatro pueblos encantadores: Nahuizalco, Salcoatitán, Juayúa, Apaneca y Ataco. Arte, artesanías, café y flores en cada esquina.",
+        desc2: "La Ruta de las Flores es el producto turístico más exitoso de El Salvador. Cada pueblo tiene su identidad propia: Nahuizalco con mimbre, Juayúa con gastronomía, Apaneca con lagunas y Ataco con murales.",
+        tags: ["Artesanías", "Café", "Flores", "Gastronomía"],
+        depto: "Sonsonate / Ahuachapán", dificultad: "Fácil", epoca: "Todo el año (fines de semana mejor)", actividades: "Arte, gastronomía, café, naturaleza"
+      },
+      {
+        name: "Semana Santa en Izalco", emoji: "✝️", categoria: "Cultura", subcat: "festival",
+        bg: "linear-gradient(135deg, #2a1a0a 0%, #1a1006 100%)",
+        image: "https://images.unsplash.com/photo-1568144662366-0d12c8a2b53f?w=600&auto=format&fit=crop&q=80",
+        desc: "La Semana Santa más tradicional de El Salvador. Las procesiones de Izalco conservan el sincretismo entre la religión católica y las tradiciones indígenas Pipiles.",
+        desc2: "Izalco es conocida como 'La Ciudad de los Izalcos' por su profunda devoción. Las procesiones del Viernes Santo con imágenes centenarias y alfombras de aserrín son únicas en Centroamérica.",
+        tags: ["Tradición", "Pipil", "Católico", "Sincretismo"],
+        depto: "Sonsonate", dificultad: "Fácil", epoca: "Semana Santa (marzo/abril)", actividades: "Procesiones, alfombras, gastronomía"
+      }
+    ];
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    setupFilter(cultura, 'cardsContainer', 'searchInput', filterBtns);
+  </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Naturaleza — Discover SV</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    .page-header { background: linear-gradient(160deg, #041a0a 0%, #071f10 40%, #04150a 100%); }
+    .page-header::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 60%, rgba(13,115,119,0.2) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(26,107,60,0.12) 0%, transparent 50%);
+    }
+    .filter-btn { transition: all var(--transition); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    .filter-btn:hover, .filter-btn.active { background: var(--teal) !important; color: #fff !important; border-color: var(--teal) !important; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+    .filter-btn {
+      padding: 8px 18px; border-radius: 20px; font-size: 0.85rem; font-weight: 500;
+      background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.08);
+    }
+    .search-wrap { margin-bottom: 20px; }
+    .search-wrap input {
+      width: 100%; max-width: 420px; padding: 12px 20px; border-radius: 30px;
+      background: var(--dark-2); color: var(--text); border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.95rem; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color var(--transition);
+    }
+    .search-wrap input:focus { border-color: var(--teal); }
+    .search-wrap input::placeholder { color: var(--text-muted); }
+    section.content { padding: 60px 0 100px; }
+    .tip-banner {
+      background: linear-gradient(135deg, rgba(13,115,119,0.12), rgba(26,107,60,0.08));
+      border: 1px solid rgba(13,115,119,0.25); border-radius: var(--radius);
+      padding: 20px 24px; margin-bottom: 48px; display: flex; gap: 16px; align-items: center;
+    }
+    .tip-banner span { font-size: 1.5rem; }
+    .tip-banner p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+    .tip-banner strong { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo">DISCOVER<span>SV</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="playas.html">Playas</a></li>
+        <li><a href="montanas.html">Montañas</a></li>
+        <li><a href="ciudades.html">Ciudades</a></li>
+        <li><a href="naturaleza.html" class="active">Naturaleza</a></li>
+        <li><a href="cultura.html">Cultura</a></li>
+        <li><a href="buscar.html" class="btn-search-nav">🔍 Buscar</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container" style="position:relative;z-index:2;">
+      <span class="eyebrow">🌿 Ecoturismo</span>
+      <h1>Naturaleza de <em>El Salvador</em></h1>
+      <p>Lagos cratéricos, manglares, reservas de biosfera y cascadas ocultas. El Salvador protege sus tesoros naturales para las generaciones futuras.</p>
+    </div>
+  </header>
+
+  <section class="content">
+    <div class="container">
+      <div class="tip-banner">
+        <span>🦜</span>
+        <p><strong>Tip de viaje:</strong> El Salvador alberga más de 500 especies de aves, convirtiéndola en un paraíso para el birdwatching. Muchas áreas naturales requieren guía certificado. Lleva repelente y ropa de colores neutros.</p>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar lago, parque o reserva…"/>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="lago">💧 Lagos</button>
+        <button class="filter-btn" data-filter="reserva">🌳 Reservas</button>
+        <button class="filter-btn" data-filter="cascada">💦 Cascadas</button>
+        <button class="filter-btn" data-filter="manglar">🌊 Manglares</button>
+      </div>
+      <div class="dest-grid" id="cardsContainer"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand"><span class="logo">DISCOVER<em>SV</em></span><p>Tu guía turística digital de El Salvador.</p></div>
+        <div class="footer-links"><h4>Destinos</h4><ul><li><a href="playas.html">Playas</a></li><li><a href="montanas.html">Montañas</a></li><li><a href="ciudades.html">Ciudades</a></li><li><a href="naturaleza.html">Naturaleza</a></li><li><a href="cultura.html">Cultura</a></li></ul></div>
+        <div class="footer-links"><h4>Info</h4><ul><li><a href="../index.html">Inicio</a></li><li><a href="buscar.html">Buscar</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© 2024 Discover SV — Proyecto académico 🇸🇻</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const naturaleza = [
+      {
+        name: "Lago de Coatepeque", emoji: "💙", categoria: "Naturaleza", subcat: "lago",
+        bg: "linear-gradient(135deg, #0d2e5c 0%, #081e3d 100%)",
+        image: "https://images.unsplash.com/photo-1528164344705-47542687000d?w=600&auto=format&fit=crop&q=80",
+        desc: "El lago cratérico más hermoso de El Salvador. Sus aguas azul zafiro de origen volcánico son perfectas para nadar, kayak y pesca deportiva.",
+        desc2: "Coatepeque se formó en el cráter de un supervocán hace 57,000 años. Sus aguas son cálidas (23°C) y cristalinas. Las casas de veraneo de las orillas son famosas. El mirador desde el Cerro Verde es espectacular.",
+        tags: ["Cratérico", "Kayak", "Pesca", "Bello"],
+        depto: "Santa Ana", dificultad: "Fácil", epoca: "Todo el año", actividades: "Natación, kayak, pesca, lanchas"
+      },
+      {
+        name: "Lago de Ilopango", emoji: "🌊", categoria: "Naturaleza", subcat: "lago",
+        bg: "linear-gradient(135deg, #0a2a3d 0%, #06192a 100%)",
+        image: "https://images.unsplash.com/photo-1433832597046-4f10e10ac764?w=600&auto=format&fit=crop&q=80",
+        desc: "El lago más grande de El Salvador y el más cercano a la capital. Formado por la mayor erupción volcánica de la historia mesoamericana (hace ~1,500 años).",
+        desc2: "Ilopango era considerado sagrado por los mayas. En su centro hay islas (Los Panchitos) y se practica pesca, natación y deportes acuáticos. Algunas ruinas mayas están subacuáticas.",
+        tags: ["Más grande SV", "Capital", "Deportes acuáticos", "Historia"],
+        depto: "San Salvador", dificultad: "Fácil", epoca: "Todo el año", actividades: "Pesca, natación, lanchas, buceo"
+      },
+      {
+        name: "Cascadas de Los Chorros", emoji: "💦", categoria: "Naturaleza", subcat: "cascada",
+        bg: "linear-gradient(135deg, #0a3d1a 0%, #062a10 100%)",
+        image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&auto=format&fit=crop&q=80",
+        desc: "El balneario natural más popular de El Salvador. Cuatro cascadas de agua cristalina caen en posas naturales de color turquesa rodeadas de bosque exuberante.",
+        desc2: "Los Chorros es el destino de ecoturismo más visitado del país. Sus posas naturales son perfectas para nadar. El lugar es un Área Natural Protegida con flora y fauna variada.",
+        tags: ["Posas naturales", "Familiar", "Popular", "Agua fresca"],
+        depto: "La Libertad (Jayaque)", dificultad: "Fácil", epoca: "Todo el año", actividades: "Natación, senderismo, picnic"
+      },
+      {
+        name: "Parque Nacional El Imposible", emoji: "🦋", categoria: "Naturaleza", subcat: "reserva",
+        bg: "linear-gradient(135deg, #1a3d0a 0%, #0f2806 100%)",
+        image: "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=600&auto=format&fit=crop&q=80",
+        desc: "El área protegida más biodiversa de El Salvador. Más de 3,000 especies de plantas y animales habitan este bosque primario en el occidente del país.",
+        desc2: "El Imposible alberga jaguares, pumas, nutrias, 400 especies de mariposas y cientos de aves. El río Guayapa tiene posas naturales. Es gestionado por SalvaNatura con senderos bien mantenidos.",
+        tags: ["Biodiversidad", "Bosque primario", "Fauna", "Jaguares"],
+        depto: "Ahuachapán", dificultad: "Moderado-Difícil", epoca: "Nov–Abr", actividades: "Senderismo, birdwatching, nado en ríos"
+      },
+      {
+        name: "Área Natural El Jocotal", emoji: "🦢", categoria: "Naturaleza", subcat: "reserva",
+        bg: "linear-gradient(135deg, #1a2a0a 0%, #101a06 100%)",
+        image: "https://images.unsplash.com/photo-1480044965905-02098d419e96?w=600&auto=format&fit=crop&q=80",
+        desc: "Una laguna con el mayor número de aves acuáticas del país. Cada año miles de aves migratorias llegan desde Norteamérica, haciendo de este lugar un paraíso para ornitólogos.",
+        desc2: "El Jocotal es Sitio Ramsar (humedal de importancia mundial). Sus aguas albergan caimanes, tortugas, cientos de especies de aves y plantas acuáticas únicas.",
+        tags: ["Ramsar", "Aves migratorias", "Ornitología", "Caimanes"],
+        depto: "San Miguel", dificultad: "Fácil", epoca: "Nov–Mar (migración)", actividades: "Birdwatching, fotografía, lancha"
+      },
+      {
+        name: "Reserva de Biósfera Apaneca-Ilamatepec", emoji: "🌺", categoria: "Naturaleza", subcat: "reserva",
+        bg: "linear-gradient(135deg, #3d1a3d 0%, #2a0f2a 100%)",
+        image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=600&auto=format&fit=crop&q=80",
+        desc: "La mayor área protegida del país. Incluye volcanes, bosques nubosos, lagunas y cafetales de sombra bajo los que crecen orquídeas y bromelias.",
+        desc2: "Esta reserva de la biosfera cubre 100,000 hectáreas e incluye parques nacionales, áreas naturales protegidas y corredores biológicos. El turismo comunitario es una experiencia auténtica.",
+        tags: ["Biósfera UNESCO", "Orquídeas", "Cafetales", "Sostenible"],
+        depto: "Ahuachapán / Sonsonate", dificultad: "Variable", epoca: "Todo el año", actividades: "Ecoturismo, café, orquídeas, fauna"
+      },
+      {
+        name: "Bahía de Jiquilisco", emoji: "🦩", categoria: "Naturaleza", subcat: "manglar",
+        bg: "linear-gradient(135deg, #0a2a1a 0%, #061a10 100%)",
+        image: "https://images.unsplash.com/photo-1500485035595-cbe6f645feb1?w=600&auto=format&fit=crop&q=80",
+        desc: "El ecosistema de manglar más grande de Centroamérica y Reserva de Biosfera UNESCO. Hábitat de cocodrilos, manatíes, aves marinas y tortugas marinas.",
+        desc2: "La Bahía de Jiquilisco protege 63,000 hectáreas de manglares, islas, playas y aguas costeras. Las tortugas marinas desovan en sus playas. El turismo comunitario ofrece tours en lancha únicos.",
+        tags: ["Manglar", "Manatíes", "UNESCO", "Tortugas"],
+        depto: "Usulután", dificultad: "Fácil (tour)", epoca: "Oct–Feb (tortugas)", actividades: "Tour lancha, tortugas, pesca, kayak"
+      },
+      {
+        name: "Laguna de Olomega", emoji: "🐊", categoria: "Naturaleza", subcat: "lago",
+        bg: "linear-gradient(135deg, #0a3d3d 0%, #062a2a 100%)",
+        image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&auto=format&fit=crop&q=80",
+        desc: "La laguna más grande del oriente de El Salvador. Famosa por sus especies de peces únicos, caimanes y el modo de vida tradicional de las comunidades pescadoras.",
+        desc2: "Olomega es una laguna de agua dulce con rica biodiversidad. La pesca es la principal actividad de las comunidades ribereñas. Los restaurantes flotantes sirven mariscos frescos.",
+        tags: ["Pesca", "Caimanes", "Oriente", "Comunidades"],
+        depto: "San Miguel", dificultad: "Fácil", epoca: "Todo el año", actividades: "Pesca, gastronomía, lancha, naturaleza"
+      },
+      {
+        name: "Cascadas de Tamanique", emoji: "🌊", categoria: "Naturaleza", subcat: "cascada",
+        bg: "linear-gradient(135deg, #0a1a3d 0%, #060f2a 100%)",
+        image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&auto=format&fit=crop&q=80",
+        desc: "Un sistema de cascadas escalonadas entre la montaña y el mar, a pocos kilómetros de las playas de La Libertad. Una combinación perfecta de aventura y naturaleza.",
+        desc2: "Las cascadas de Tamanique son ideales para el trekking y el rappel. El sendero pasa por bosque secundario y desemboca en cascadas que caen en posas cristalinas. El tour incluye guía local.",
+        tags: ["Rappel", "Trekking", "Cerca del mar", "Aventura"],
+        depto: "La Libertad", dificultad: "Moderado", epoca: "Nov–Abr (May–Oct: mayor caudal)", actividades: "Trekking, rappel, natación, fotografía"
+      }
+    ];
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    setupFilter(naturaleza, 'cardsContainer', 'searchInput', filterBtns);
+  </script>
+</body>
+</html>
